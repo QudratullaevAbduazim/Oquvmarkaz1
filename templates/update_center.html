@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ center.name }}ni yangilash</title>
+</head>
+<body>
+    <h1>{{ center.name }}ni yangilash</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>Ismi: <input type="text" name="name" value="{{ center.name }}"></p>
+        <p>Tavsifi: <textarea name="description">{{ center.description }}</textarea></p>
+        <p>Manzil: <input type="text" name="address" value="{{ center.address }}"></p>
+        <p>Telefon: <input type="text" name="phone" value="{{ center.phone }}"></p>
+        <p>Kategoriya:
+            <select name="category">
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category == center.category %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Hozirgi rasm:</p>
+        {% if center.image %}
+            <img src="{{ center.image.url }}" alt="{{ center.name }}" style="max-width:200px; max-height:200px;">
+        {% else %}
+            <p>Rasm mavjud emas</p>
+        {% endif %}
+        <p>Rasmni yangilash: <input type="file" name="image"></p>
+        <button type="submit">Yangilash</button>
+    </form>
+
+    <a href="{% url 'center_detail' center.id %}">Orqaga</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ center.name }}</title>
+</head>
+<body>
+    <h1>{{ center.name }}</h1>
+    <p>{{ center.description }}</p>
+    <p>Manzil: {{ center.address }}</p>
+    <p>Telefon: {{ center.phone }}</p>
+    {% if center.image %}
+        <img src="{{ center.image.url }}" alt="{{ center.name }}" width="300">
+    {% endif %}
+
+    <a href="{% url 'update_center' center.id %}">Yangilash</a>
+    <a href="{% url 'delete_center' center.id %}">O‘chirish</a>
+    <a href="{% url 'centers_by_category' center.category.id %}">Orqaga</a>
+</body>
+</html>

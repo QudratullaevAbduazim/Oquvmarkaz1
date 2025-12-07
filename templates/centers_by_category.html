@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>O‘quv markazlar</title>
+</head>
+<body>
+    <h1>O‘quv markazlar</h1>
+
+    <!-- "Yangi markaz yaratish" tugmasi -->
+    <a href="{% url 'create_center' %}">Yangi o‘quv markaz yaratish</a>
+
+    <ul>
+        {% for center in centers %}
+            <li>
+                <a href="{% url 'center_detail' center.id %}">{{ center.name }}</a>
+            </li>
+        {% empty %}
+            <li>Hali markazlar mavjud emas.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

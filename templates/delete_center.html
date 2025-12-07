@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ center.name }}ni o‘chirish</title>
+</head>
+<body>
+    <h1>{{ center.name }}ni o‘chirish</h1>
+    <p>Haqiqatan ham ushbu markazni o‘chirmoqchimisiz?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Ha, o‘chirish</button>
+    </form>
+
+    <a href="{% url 'center_detail' center.id %}">Orqaga</a>
+</body>
+</html>

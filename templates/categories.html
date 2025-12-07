@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kategoriyalar</title>
+</head>
+<body>
+    <h1>Barcha Kategoriyalar</h1>
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{% url 'centers_by_category' category.id %}">{{ category.name }}</a>
+            </li>
+        {% empty %}
+            <li>Hozircha kategoriya mavjud emas</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
